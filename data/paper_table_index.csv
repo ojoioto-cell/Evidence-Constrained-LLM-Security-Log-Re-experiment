@@ -1,0 +1,19 @@
+Paper_table_ID,Filename,Generation,Purpose
+3a,table_3a_structured_output_schema.csv,static,Evidence-first structured output fields and constraints
+3b,table_3b_validator_rules.csv,static,Validator and separate strict evidence rule
+3c,table_3c_sanity_check_rules.csv,static,Complete Sanity-Check rule set
+4a,table_4a_log_source_distribution.csv,static,Synthetic data origin and log-source distribution
+4b,table_4b_condition_generation_examples.csv,static,Seen/unseen/hard/ambiguous/benign generation criteria and examples
+4c,table_4c_technique_tactic_label_distribution.csv,static and re-exported per evaluation scope,Technique/Tactic support and source distribution
+4d,table_4d_log_source_tactic_obfuscation_cross_distribution.csv,static and re-exported per evaluation scope,Source/Technique/Tactic/obfuscation cross distribution
+4e,table_4e_evaluation_policy.csv,static,"Macro-F1, T0000, rare class, ambiguous label, and failure policies"
+4f,table_4f_api_decoding_settings.csv,dynamic after primary API run,Actual model/API/decoding/execution settings
+9 (alias 4g),table_9_model_comparison.csv,dynamic after three full provider runs,"GPT/Claude/Gemini comparison on the identical full 4,800-event set"
+8 (alias 4h),table_8_stability_summary.csv,dynamic after repeated OpenAI subset runs,Repeated-run output stability on a fixed 480-event subset
+1,table_1_overall_metrics.csv,dynamic after primary API run,Overall five-method performance
+2,table_2_confusion_matrix.csv,dynamic after primary API run,Binary confusion matrix
+3,table_3_obfuscation_metrics.csv,dynamic after primary API run,Attack-only performance by obfuscation
+5a,table_5a_per_technique_metrics.csv,dynamic after primary API run,Per-Technique P/R/F1/support
+5b,table_5b_obfuscation_label_source_distribution.csv,dynamic after primary API run,Obfuscation-level source and label composition
+4 (error table),table_4_full_pipeline_error_types.csv,dynamic after primary API run,Mutually exclusive Full Pipeline FN stage counts
+5c,table_5c_error_classification_criteria.csv,static and copied to evaluation output,Automated error attribution criteria and priority

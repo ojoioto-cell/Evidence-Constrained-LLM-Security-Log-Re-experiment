@@ -1,0 +1,9 @@
+Policy_item,Definition,Implementation
+Binary evaluation population,All selected attack and benign events,"TP/FP/TN/FN followed by precision, recall, F1, specificity, and accuracy"
+Primary ATT&CK macro-F1,End-to-end macro-F1 on all selected events over attack classes with support>0,T0000 excluded from class average; benign-to-attack predictions contribute FP; attack-to-T0000 predictions contribute FN
+Attack-only mapping macro-F1,Supplementary mapping score on attack events only,T0000 excluded; exact Top-1 Technique ID; zero division=0
+Rare class,support<20,Rare classes are marked but not removed from the primary macro-F1; the released full dataset has no rare attack class
+Ambiguous candidate,Deterministic focal scenario is the primary label; secondary directly represented behavior is a candidate,Primary score uses exact Top-1 label; Candidate Hit@1/2 is supplementary
+Sub-technique/deprecated/revoked,No such gold labels occur in the released dataset,Validator accepts only mapping-file entries and rejects entries marked deprecated or revoked
+Missing/refused/invalid LLM output,Conservative negative prediction for LLM-based methods,"Evaluator records status and maps an unusable output to intrusion=0, T0000"
+Full Pipeline FN classification,Sequential and mutually exclusive failure-stage attribution,LLM miss/refusal → Validator rejection → Sanity rejection → Technique disagreement → strict evidence mismatch → other

@@ -1,0 +1,7 @@
+Priority,Failure_stage,Automatic_rule,Exclusive,Notes
+1,LLM intrusion miss/refusal,truth_intrusion=1 AND Full_Pipeline=0 AND llm_intrusion!=1,Yes,"Includes refusal, missing, parse failure, or a usable model output predicting normal"
+2,Validator rejection,Prior stage false AND validator_valid=false,Yes,"Structural, identity, field, ID, Technique–Tactic, or attack/normal consistency failure"
+3,Sanity-Check rejection,Prior stages false AND sanity_matched=false,Yes,No source-specific evidence rule matched
+4,Technique disagreement,Prior stages false AND LLM Top-1 Technique not in matched rule techniques,Yes,"Rule evidence exists, but its Technique is inconsistent with the model Top-1 output"
+5,Strict evidence mismatch,Prior stages false AND not all evidence spans are exact non-empty message substrings,Yes,Exact character-level gate; normalized matching is diagnostic only
+6,Other final-decision FN,All prior stages false but Full Pipeline remains negative,Yes,Residual safeguard category

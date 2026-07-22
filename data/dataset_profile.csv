@@ -1,0 +1,20 @@
+Item,Value
+Total events,4800
+Attack events,3600
+Benign events,1200
+ATT&CK class count K excluding T0000,4
+Rare class threshold,20
+T1059 support,900
+T1190 support,900
+T1047 support,900
+T1071 support,900
+None attack events,1033
+Easy attack events,1209
+Medium attack events,648
+Hard attack events,710
+Seen attack events,2520
+Unseen attack events,1080
+Ambiguous attack events,360
+Benign near-miss events,600
+Routine benign events,600
+Unique message count,4800

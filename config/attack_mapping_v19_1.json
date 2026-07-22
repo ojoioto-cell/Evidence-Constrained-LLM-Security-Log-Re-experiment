@@ -1,0 +1,52 @@
+{
+  "attack_version": "19.1",
+  "attack_release_date": "2026-04-28",
+  "domain": "Enterprise",
+  "normal_label": {
+    "technique_id": "T0000",
+    "technique_name": "Benign or non-ATT&CK activity",
+    "tactic_id": "TA0000",
+    "tactic_name": "Benign or non-ATT&CK activity"
+  },
+  "techniques": {
+    "T1059": {
+      "name": "Command and Scripting Interpreter",
+      "tactics": ["TA0002"],
+      "tactic_names": ["Execution"],
+      "is_subtechnique": false,
+      "deprecated": false,
+      "revoked": false
+    },
+    "T1190": {
+      "name": "Exploit Public-Facing Application",
+      "tactics": ["TA0001"],
+      "tactic_names": ["Initial Access"],
+      "is_subtechnique": false,
+      "deprecated": false,
+      "revoked": false
+    },
+    "T1047": {
+      "name": "Windows Management Instrumentation",
+      "tactics": ["TA0002"],
+      "tactic_names": ["Execution"],
+      "is_subtechnique": false,
+      "deprecated": false,
+      "revoked": false
+    },
+    "T1071": {
+      "name": "Application Layer Protocol",
+      "tactics": ["TA0011"],
+      "tactic_names": ["Command and Control"],
+      "is_subtechnique": false,
+      "deprecated": false,
+      "revoked": false
+    }
+  },
+  "tactics": {
+    "TA0001": "Initial Access",
+    "TA0002": "Execution",
+    "TA0011": "Command and Control",
+    "TA0000": "Benign or non-ATT&CK activity"
+  },
+  "dataset_note": "The released evaluation set contains no ATT&CK sub-technique, deprecated technique, or revoked technique labels. The validator nevertheless checks the ID format and the flags above."
+}

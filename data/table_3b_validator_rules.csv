@@ -1,0 +1,19 @@
+Rule_order,Rule_ID,Severity,Action,Evidence_gate
+1,not_object,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+2,missing_required_field,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+3,event_id_mismatch,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+4,invalid_intrusion_type_or_value,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+5,invalid_technique_container,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+6,invalid_tactic_container,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+7,invalid_evidence_container,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+8,technique_tactic_length_mismatch,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+9,invalid_confidence,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+10,invalid_technique_id_format,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+11,unknown_technique,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+12,deprecated_or_revoked_technique,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+13,unknown_tactic,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+14,technique_tactic_mismatch,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+15,normal_label_in_attack_output,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+16,attack_label_in_normal_output,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+17,missing_evidence_for_attack,hard_error,LLM+Validator and Full Pipeline convert the event to a negative decision,No
+18,exact_evidence_substring_match,separate_strict_gate,Applied only in the Full Pipeline strict variant,Yes

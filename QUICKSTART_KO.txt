@@ -1,0 +1,54 @@
+증거 제약 LLM 보안 로그 재실험 패키지 v3.2.2 — Ubuntu VM 빠른 실행
+
+목적
+- 동일한 4,800개 이벤트에 OpenAI GPT-4.1-mini, Anthropic Claude Haiku 4.5, Google Gemini 3.1 Flash-Lite를 각각 실행합니다.
+- 각 공급자 응답에 동일한 Validator, Sanity-Check, strict evidence matching, 평가 스크립트를 적용합니다.
+- 논문의 주 표·초록·결론용 값은 OpenAI 전체 4,800건 결과를 기준으로 하고 Claude·Gemini 전체 결과는 모델 강건성 비교에 사용합니다.
+
+주요 수정
+- v3.2.1: Claude가 temperature와 top_p의 동시 지정을 거부하므로 Anthropic 요청에서만 top_p를 생략합니다.
+- v3.2.2: Gemini의 숫자 enum [0, 1]을 legacy response_schema가 거부하던 문제를 response_json_schema와 로컬 Pydantic 재검증으로 수정했습니다.
+- 데이터, 라벨, 프롬프트, Validator, Sanity-Check, 평가 정책은 변경하지 않았습니다.
+
+1. 압축 해제 및 폴더 이동
+
+  cd ~/Desktop
+  unzip evidence_constrained_llm_reexperiment_package_v3_2_2_gemini_schema_fix.zip
+  cd evidence_constrained_llm_reexperiment_v3_2_2
+  chmod +x ALL_IN_ONE_UBUNTU.sh
+
+2. 비용 없는 설치·검증·테스트
+
+  ./ALL_IN_ONE_UBUNTU.sh
+
+3. API 키 입력
+
+  cp .env.example .env   # .env가 자동 생성되지 않은 경우만
+  nano .env
+  chmod 600 .env
+
+4. 공급자별 3건 사전시험
+
+  ./ALL_IN_ONE_UBUNTU.sh --preflight --confirm-paid
+
+OpenAI와 Claude가 이미 3/3 성공하고 Gemini만 다시 확인할 때:
+
+  ./ALL_IN_ONE_UBUNTU.sh --preflight --confirm-paid --preflight-providers gemini
+
+5. 전체 재실험
+
+  ./ALL_IN_ONE_UBUNTU.sh --full --confirm-paid --skip-live-preflight
+
+장시간 실행은 tmux를 권장합니다.
+
+  tmux new -s jdcs_exp
+  cd ~/Desktop/evidence_constrained_llm_reexperiment_v3_2_2
+  ./ALL_IN_ONE_UBUNTU.sh --full --confirm-paid --skip-live-preflight 2>&1 | tee run_all.log
+
+중단 후 재개는 같은 명령을 다시 실행합니다. 완료된 event_id는 건너뜁니다. --overwrite는 사용하지 마십시오.
+
+6. 완료 후 업로드
+
+  results/results_upload_bundle.zip
+
+API 키와 .env는 업로드하지 마십시오.

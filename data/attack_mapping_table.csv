@@ -1,0 +1,5 @@
+ATTACK_version,Technique_ID,Technique_name,Allowed_tactics,Tactic_names,Is_subtechnique,Deprecated,Revoked
+19.1,T1059,Command and Scripting Interpreter,TA0002,Execution,False,False,False
+19.1,T1190,Exploit Public-Facing Application,TA0001,Initial Access,False,False,False
+19.1,T1047,Windows Management Instrumentation,TA0002,Execution,False,False,False
+19.1,T1071,Application Layer Protocol,TA0011,Command and Control,False,False,False

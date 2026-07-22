@@ -1,0 +1,11 @@
+Setting,Default_or_planned_value,Actual_value_source
+Providers/APIs,OpenAI Responses API; Anthropic Messages API; Google Gemini API (all with structured output),each results/<run-id>/run_manifest.json
+Models,gpt-4.1-mini-2025-04-14 | claude-haiku-4-5-20251001 | gemini-3.1-flash-lite,model_requested and response_models_observed
+Structured_output_transport,OpenAI responses.parse/Pydantic; Anthropic messages.parse/Pydantic; Gemini response_json_schema plus local Pydantic validation,structured_output_transport in run_manifest.json
+Temperature,0.1,temperature
+Top_p,1.0 requested; omitted only for Anthropic API compatibility,top_p_requested/top_p/sampling_parameter_policy
+Max_output_tokens,512,max_output_tokens
+OpenAI Store,false,store; not applicable to other providers
+Retry,up to 5 attempts only for transient transport/rate-limit/server errors,max_retries_per_event and per-event attempt_count
+Response selection,first terminal model response per event; refusal/safety/incomplete/parse error are not regenerated,llm_outputs.jsonl and run_manifest.json
+SDK/Python/execution date,recorded separately for every provider run,"sdk_distribution, sdk_version, python_version, started_at_utc, finished_at_utc"

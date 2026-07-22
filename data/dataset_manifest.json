@@ -1,0 +1,86 @@
+{
+  "dataset_name": "Evidence-Constrained Security Log Evaluation v2",
+  "dataset_version": "3.2.2",
+  "generated_at_utc": "2026-07-15T08:56:34.081869+00:00",
+  "generator": "scripts/generate_dataset.py",
+  "seed": 260615,
+  "attack_version": "19.1",
+  "disclosure": "All events are deterministic synthetic/anonymized examples. No operational security logs are included.",
+  "label_leakage_control": "LLM input is data/events_public.jsonl only. Ground truth and experimental condition metadata are isolated in data/labels_private.csv.",
+  "evaluation_population": {
+    "total": 4800,
+    "attack": 3600,
+    "benign": 1200,
+    "attack_technique_classes_excluding_T0000": 4,
+    "rare_class_threshold": 20,
+    "rare_classes": []
+  },
+  "counts": {
+    "total": 4800,
+    "attack": 3600,
+    "benign": 1200,
+    "techniques": {
+      "T1047": 900,
+      "T1059": 900,
+      "T1071": 900,
+      "T1190": 900
+    },
+    "obfuscation": {
+      "Easy": 1209,
+      "Medium": 648,
+      "Hard": 710,
+      "None": 1033
+    },
+    "all_event_log_sources": {
+      "EDR": 2400,
+      "Proxy": 1200,
+      "WAF": 1200
+    },
+    "attack_template_split": {
+      "unseen": 1080,
+      "seen": 2520
+    },
+    "attack_ambiguous": 360,
+    "benign_subtypes": {
+      "routine": 600,
+      "near_miss": 600
+    },
+    "unique_messages": 4800,
+    "duplicate_message_rate": 0.0
+  },
+  "files": {
+    "events_public.jsonl": {
+      "sha256": "793abc6b9a694099bc4d09db17eb719b3387e060415e552183164a234a69f0c4",
+      "bytes": 3644630
+    },
+    "labels_private.csv": {
+      "sha256": "c52a08e62d350ff9fa7b4b430e76b1a347c3720efb4dfb72e191d582e3dc5c2a",
+      "bytes": 1690924
+    },
+    "template_catalog.csv": {
+      "sha256": "0373a4a899f7b4a86c0c67e4824cda421eed8e2b6a7fa8f28bed77d72f2e4305",
+      "bytes": 48778
+    },
+    "table_4_label_distribution.csv": {
+      "sha256": "04dd73d98c377c80e6f0fa496ccb15fde36825ffcec69d60e0189fadf178c022",
+      "bytes": 446
+    },
+    "table_5_cross_distribution.csv": {
+      "sha256": "f69dadeba989a947938aa4085788a673b1a6b18363090a0bc8674c6730ed8c4b",
+      "bytes": 390
+    },
+    "smoke_subset_ids.txt": {
+      "sha256": "8bad5d259a76a0f72eaa795be2a31459c8468f342f27cfc9bc6bf72494298342",
+      "bytes": 880
+    },
+    "stability_subset_ids.txt": {
+      "sha256": "e864c3bbbf7a36ade82cd386fed132835add13cad84c3d3ff0a9da4b85889838",
+      "bytes": 5280
+    },
+    "model_comparison_subset_ids.txt": {
+      "sha256": "aa4d87c417449782264a8b4a3551bc5899cfe2d90d6f9770ccb6a5509b5d0b9c",
+      "bytes": 13200
+    }
+  },
+  "package_change_note": "v3.2.2 changes only the Google Gemini structured-output transport from the legacy response_schema conversion path to response_json_schema so the numeric intrusion enum [0, 1] is preserved; Gemini JSON responses are revalidated with the same local Pydantic SecurityLogAnalysis model. The v3.2.1 Anthropic temperature/top_p compatibility policy is retained. Dataset, labels, prompts, Validator, Sanity-Check, and evaluation policy are unchanged."
+}

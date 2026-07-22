@@ -1,0 +1,7 @@
+Field,Required,JSON_schema,Evaluation_use
+event_id,Yes,"{""maxLength"": 64, ""minLength"": 1, ""title"": ""Event Id"", ""type"": ""string""}",Input/output identity validation
+intrusion,Yes,"{""enum"": [0, 1], ""title"": ""Intrusion"", ""type"": ""integer""}",Binary detection
+technique,Yes,"{""items"": {""enum"": [""T1059"", ""T1190"", ""T1047"", ""T1071"", ""T0000""], ""type"": ""string""}, ""maxItems"": 2, ""minItems"": 1, ""title"": ""Technique"", ""type"": ""array""}",Top-1 macro-F1 and supplementary candidate hit
+tactic,Yes,"{""items"": {""enum"": [""TA0001"", ""TA0002"", ""TA0011"", ""TA0000""], ""type"": ""string""}, ""maxItems"": 2, ""minItems"": 1, ""title"": ""Tactic"", ""type"": ""array""}",Technique–Tactic consistency validation
+evidence,Yes,"{""items"": {""type"": ""string""}, ""maxItems"": 4, ""minItems"": 0, ""title"": ""Evidence"", ""type"": ""array""}",Exact-substring strict-gate evaluation
+confidence,Yes,"{""maximum"": 1.0, ""minimum"": 0.0, ""title"": ""Confidence"", ""type"": ""number""}",Stored as an uncalibrated auxiliary signal only

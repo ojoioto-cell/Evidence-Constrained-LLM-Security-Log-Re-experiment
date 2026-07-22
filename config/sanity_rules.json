@@ -1,0 +1,115 @@
+{
+  "rule_set_version": "3.2.2",
+  "matching_policy": "case-insensitive Python regular expressions over a canonical observable text assembled from message and public fields",
+  "selection_policy": "When multiple rules match, choose the rule with the lowest numeric priority; retain all matched rule IDs and techniques for diagnostics.",
+  "rules": [
+    {
+      "rule_id": "WAF-T1190-SQLI-01",
+      "log_source": "WAF",
+      "technique": "T1190",
+      "tactic": "TA0001",
+      "priority": 10,
+      "pattern": "\\bunion(?:\\s|/\\*.*?\\*/|%20|\\+)+select\\b",
+      "description": "SQL injection UNION SELECT pattern"
+    },
+    {
+      "rule_id": "WAF-T1190-TRAVERSAL-01",
+      "log_source": "WAF",
+      "technique": "T1190",
+      "tactic": "TA0001",
+      "priority": 11,
+      "pattern": "(?:\\.\\./|%2e%2e(?:%2f|/)|/etc/passwd)",
+      "description": "Path traversal or sensitive file request"
+    },
+    {
+      "rule_id": "WAF-T1190-TEMPLATE-01",
+      "log_source": "WAF",
+      "technique": "T1190",
+      "tactic": "TA0001",
+      "priority": 12,
+      "pattern": "(?:\\$\\{jndi:|\\{\\{7\\*7\\}\\}|/cgi-bin/[^ ]+\\?[^ ]*(?:%3b|;))",
+      "description": "Public-facing application exploitation marker"
+    },
+    {
+      "rule_id": "WAF-T1059-CMDINJ-01",
+      "log_source": "WAF",
+      "technique": "T1059",
+      "tactic": "TA0002",
+      "priority": 20,
+      "pattern": "(?:cmd|command|exec)=(?:[^ &]*)(?:whoami|cmd\\.exe|powershell|pwsh)",
+      "description": "Command interpreter token in an HTTP parameter"
+    },
+    {
+      "rule_id": "EDR-T1059-POWERSHELL-01",
+      "log_source": "EDR",
+      "technique": "T1059",
+      "tactic": "TA0002",
+      "priority": 10,
+      "pattern": "\\b(?:powershell|pwsh)(?:\\.exe)?\\b[^\\n]*(?:-e(?:nc|ncodedcommand)?\\b|\\biex\\b|downloadstring|\\b-c(?:ommand)?\\b)",
+      "description": "PowerShell interpreter with execution or encoded-command indicator"
+    },
+    {
+      "rule_id": "EDR-T1059-CMD-01",
+      "log_source": "EDR",
+      "technique": "T1059",
+      "tactic": "TA0002",
+      "priority": 11,
+      "pattern": "\\bcmd(?:\\.exe)?\\b[^\\n]*(?:/c|/k)\\b",
+      "description": "Windows command shell invocation"
+    },
+    {
+      "rule_id": "EDR-T1047-WMIC-01",
+      "log_source": "EDR",
+      "technique": "T1047",
+      "tactic": "TA0002",
+      "priority": 8,
+      "pattern": "\\bwmic(?:\\.exe)?\\b[^\\n]*\\bprocess\\b[^\\n]*\\bcall\\b[^\\n]*\\bcreate\\b",
+      "description": "WMIC Win32_Process creation"
+    },
+    {
+      "rule_id": "EDR-T1047-CIM-01",
+      "log_source": "EDR",
+      "technique": "T1047",
+      "tactic": "TA0002",
+      "priority": 9,
+      "pattern": "\\b(?:invoke-cimmethod|invoke-wmimethod)\\b[^\\n]*(?:win32_process|methodname[ =]+create)",
+      "description": "PowerShell WMI/CIM method invocation"
+    },
+    {
+      "rule_id": "EDR-T1071-WEB-01",
+      "log_source": "EDR",
+      "technique": "T1071",
+      "tactic": "TA0011",
+      "priority": 20,
+      "pattern": "\\b(?:invoke-webrequest|invoke-restmethod|curl(?:\\.exe)?)\\b[^\\n]*https?://[^ ]+(?:beacon|checkin|gate|sync)",
+      "description": "Process command line contacting a web-protocol callback path"
+    },
+    {
+      "rule_id": "PROXY-T1071-CALLBACK-01",
+      "log_source": "Proxy",
+      "technique": "T1071",
+      "tactic": "TA0011",
+      "priority": 10,
+      "pattern": "(?:/beacon|/checkin|/gate|/sync)[/? ]",
+      "description": "Periodic web callback path"
+    },
+    {
+      "rule_id": "PROXY-T1071-PERIODIC-01",
+      "log_source": "Proxy",
+      "technique": "T1071",
+      "tactic": "TA0011",
+      "priority": 11,
+      "pattern": "(?:interval_sec=(?:30|45|60|90)|periodic=true|session_age_sec=[1-9][0-9]{3,})",
+      "description": "Long-lived or periodic application-layer traffic"
+    },
+    {
+      "rule_id": "PROXY-T1190-EXPLOIT-01",
+      "log_source": "Proxy",
+      "technique": "T1190",
+      "tactic": "TA0001",
+      "priority": 20,
+      "pattern": "(?:\\bunion(?:\\s|%20|\\+)+select\\b|%2e%2e(?:%2f|/)|\\$\\{jndi:|/cgi-bin/[^ ]+\\?[^ ]*(?:%3b|;))",
+      "description": "Exploit marker observed at a reverse proxy"
+    }
+  ]
+}

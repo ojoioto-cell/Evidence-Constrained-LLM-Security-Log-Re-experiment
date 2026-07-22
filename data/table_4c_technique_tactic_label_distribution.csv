@@ -1,0 +1,5 @@
+Technique_ID,Technique_name,Primary_tactic,Tactic_name,Attack_support,WAF,EDR,Proxy,Rare_support_lt_20,ATTACK_version
+T1059,Command and Scripting Interpreter,TA0002,Execution,900,300,600,0,No,19.1
+T1190,Exploit Public-Facing Application,TA0001,Initial Access,900,600,0,300,No,19.1
+T1047,Windows Management Instrumentation,TA0002,Execution,900,0,900,0,No,19.1
+T1071,Application Layer Protocol,TA0011,Command and Control,900,0,300,600,No,19.1

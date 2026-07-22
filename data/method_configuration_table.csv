@@ -1,0 +1,6 @@
+Method,LLM,Validator,Sanity_Check,Technique_agreement,Strict_evidence_match,Decision,Interpretation
+Rule-only,No,No,Rule decision itself,No,No,Positive when any source-specific rule matches; top-priority matched rule supplies Technique,Transparent rule baseline
+LLM-only,Yes,No,No,No,No,Use the model's structured intrusion and ranked Technique output,Contextual model baseline
+LLM+Validator,Yes,Hard gate,No,No,No,Positive only when LLM predicts attack and structural/ATT&CK validation succeeds,Schema and taxonomy safety variant
+LLM+Sanity-Check,Yes,No,Hard gate,No,No,Positive only when LLM predicts attack and at least one source-specific rule matches,Rule-filtered high-precision variant
+Full Pipeline,Yes,Hard gate,Hard gate,Hard gate,Hard gate,Positive only when all strict gates pass,"Strict diagnostic variant, not presumed to be the recommended production architecture"

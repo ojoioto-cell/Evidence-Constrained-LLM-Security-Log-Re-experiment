@@ -1,0 +1,72 @@
+{
+  "package_version": "3.2.2",
+  "files": {
+    "sanity_rule_catalog.csv": {
+      "sha256": "fc56c07e805b7b022c0256a66210b1893d283545608c098991bbbadf335e9b73",
+      "bytes": 3338
+    },
+    "validator_rule_catalog.csv": {
+      "sha256": "ded84d7e6d111e2b5d4b39289b560145565229ac81e2f85f3e20d0dbb92ccc24",
+      "bytes": 2120
+    },
+    "structured_output_schema.csv": {
+      "sha256": "8018a9adf9a17042157a053a0415a383d9ed274b1faec4f0c925b8c5b36c6e7e",
+      "bytes": 1080
+    },
+    "method_configuration_table.csv": {
+      "sha256": "77c66bd0c05d44aa977705b8cfea00a2d8564aa6598c4adba41a7611fb6c39b7",
+      "bytes": 886
+    },
+    "attack_mapping_table.csv": {
+      "sha256": "fdb4b2a52927df83550d6aae2a90f40a200e1bbaf0847b78adb52dd8ea0d98f3",
+      "bytes": 441
+    },
+    "table_3a_structured_output_schema.csv": {
+      "sha256": "8018a9adf9a17042157a053a0415a383d9ed274b1faec4f0c925b8c5b36c6e7e",
+      "bytes": 1080
+    },
+    "table_3b_validator_rules.csv": {
+      "sha256": "ded84d7e6d111e2b5d4b39289b560145565229ac81e2f85f3e20d0dbb92ccc24",
+      "bytes": 2120
+    },
+    "table_3c_sanity_check_rules.csv": {
+      "sha256": "fc56c07e805b7b022c0256a66210b1893d283545608c098991bbbadf335e9b73",
+      "bytes": 3338
+    },
+    "table_4a_log_source_distribution.csv": {
+      "sha256": "4435de384980e9ad72021c9ac3d6f6cb1993d52fe8ca3d5bc3e559ec2d6fbb22",
+      "bytes": 517
+    },
+    "table_4b_condition_generation_examples.csv": {
+      "sha256": "23d58d43c41bedcbaa494c67b3aa8e076aa48a7de3bacb3984d51e34bbb6e0a5",
+      "bytes": 3344
+    },
+    "table_4c_technique_tactic_label_distribution.csv": {
+      "sha256": "04dd73d98c377c80e6f0fa496ccb15fde36825ffcec69d60e0189fadf178c022",
+      "bytes": 446
+    },
+    "table_4d_log_source_tactic_obfuscation_cross_distribution.csv": {
+      "sha256": "f69dadeba989a947938aa4085788a673b1a6b18363090a0bc8674c6730ed8c4b",
+      "bytes": 390
+    },
+    "table_4e_evaluation_policy.csv": {
+      "sha256": "c0413e7aa21ac9922be088e6031022443c34d83c82fa92fc2768758f2af57b0b",
+      "bytes": 1451
+    },
+    "table_4f_api_decoding_settings_template.csv": {
+      "sha256": "4278f29c5769f94f3e6191a05e6778d0c5268c53a5eeed1cb9c86e7c967ddf2f",
+      "bytes": 1221
+    },
+    "table_5c_error_classification_criteria.csv": {
+      "sha256": "3e6ff135f7ab737cf63c07831fce6bebd5febb4fccded0973c2a1483370aa658",
+      "bytes": 1004
+    },
+    "paper_table_index.csv": {
+      "sha256": "1ad1d66bea8b4380e1e058a15a88b28a3fdd709a1568f90d5bc96916a60f3eff",
+      "bytes": 2140
+    }
+  },
+  "sanity_rule_count": 12,
+  "validator_hard_rule_count": 17,
+  "attack_version": "19.1"
+}

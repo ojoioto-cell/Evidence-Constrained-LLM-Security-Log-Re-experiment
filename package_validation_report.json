@@ -1,0 +1,76 @@
+{
+  "validated_at_utc": "2026-07-17T01:53:16.133965+00:00",
+  "package_root": "evidence_constrained_llm_reexperiment_v3_2_2",
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "checks": {
+    "required_files": {
+      "expected": 69,
+      "missing": []
+    },
+    "configuration": {
+      "package_version": "3.2.2",
+      "attack_version": "19.1",
+      "technique_count": 4,
+      "sanity_rule_count": 12,
+      "validator_hard_error_count": 17
+    },
+    "dataset_manifest": {
+      "dataset_version": "3.2.2",
+      "listed_file_count": 8,
+      "hash_errors": []
+    },
+    "static_method_tables": {
+      "listed_file_count": 16,
+      "hash_errors": []
+    },
+    "distribution_checksums": {
+      "entries": 78,
+      "errors": [],
+      "exclusions": [
+        "checksums.sha256",
+        "package_validation_report.json",
+        "runtime_validation_report.json",
+        ".env",
+        "logs",
+        "non-placeholder results",
+        "virtual environments and caches"
+      ]
+    },
+    "dataset": {
+      "public_events": 4800,
+      "private_labels": 4800,
+      "attack": 3600,
+      "benign": 1200,
+      "technique_distribution": {
+        "T1047": 900,
+        "T1071": 900,
+        "T1059": 900,
+        "T1190": 900
+      },
+      "obfuscation_distribution": {
+        "Easy": 1209,
+        "Medium": 648,
+        "Hard": 710,
+        "None": 1033
+      },
+      "log_source_distribution": {
+        "EDR": 2400,
+        "Proxy": 1200,
+        "WAF": 1200
+      },
+      "template_split_distribution": {
+        "unseen": 1080,
+        "seen": 2520
+      },
+      "benign_subtype_distribution": {
+        "routine": 600,
+        "near_miss": 600
+      },
+      "ambiguous_attack_events": 360,
+      "unique_messages": 4800,
+      "leakage_examples": []
+    }
+  }
+}

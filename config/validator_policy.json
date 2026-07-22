@@ -1,0 +1,30 @@
+{
+  "validator_version": "3.2.2",
+  "hard_errors": [
+    "not_object",
+    "missing_required_field",
+    "event_id_mismatch",
+    "invalid_intrusion_type_or_value",
+    "invalid_technique_container",
+    "invalid_tactic_container",
+    "invalid_evidence_container",
+    "technique_tactic_length_mismatch",
+    "invalid_confidence",
+    "invalid_technique_id_format",
+    "unknown_technique",
+    "deprecated_or_revoked_technique",
+    "unknown_tactic",
+    "technique_tactic_mismatch",
+    "normal_label_in_attack_output",
+    "attack_label_in_normal_output",
+    "missing_evidence_for_attack"
+  ],
+  "separate_strict_gate": "Exact evidence-substring matching is intentionally evaluated as a separate Full Pipeline gate and is not a structural Validator hard error.",
+  "subtechnique_policy": "Technique IDs matching Tdddd.ddd are accepted only if explicitly present in the mapping file. The released dataset contains no sub-technique labels.",
+  "deprecated_policy": "Entries marked deprecated or revoked in the mapping file are rejected. The released dataset contains none.",
+  "warnings": [
+    "normal_output_contains_evidence",
+    "duplicate_technique",
+    "empty_evidence_item"
+  ]
+}

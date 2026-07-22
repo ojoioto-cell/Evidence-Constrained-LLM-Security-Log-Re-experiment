@@ -1,0 +1,4 @@
+Log_source,Source_subtypes,Attack_events,Benign_near_miss,Benign_routine,Benign_total,Total_events,Origin
+WAF,WAF_HTTP,900,152,148,300,1200,Deterministic synthetic/template-based generation; no operational SOC log is included
+EDR,EDR_PROCESS|EDR_PROCESS_NETWORK,1800,307,293,600,2400,Deterministic synthetic/template-based generation; no operational SOC log is included
+Proxy,PROXY_HTTP|PROXY_REVERSE_HTTP,900,141,159,300,1200,Deterministic synthetic/template-based generation; no operational SOC log is included

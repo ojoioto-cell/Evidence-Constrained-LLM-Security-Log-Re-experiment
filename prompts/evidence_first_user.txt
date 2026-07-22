@@ -1,0 +1,3 @@
+Analyze the following normalized security event. Copy every evidence span exactly from the message field.
+
+{{EVENT_JSON}}
